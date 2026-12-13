@@ -1,0 +1,95 @@
+{
+  "name": "fastdl",
+  "version": "0.2.2",
+  "private": true,
+  "description": "极速下载 FastDL - 本地单机下载器",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "dev:app": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env FASTDL_DEV=1 electron .\"",
+    "build": "tsc --noEmit && vite build",
+    "start": "electron .",
+    "shot": "cross-env FASTDL_SHOT=1 electron .",
+    "pack:dir": "electron-builder --win --dir",
+    "pack": "electron-builder --win nsis",
+    "dist:mac": "npm run build && electron-builder --mac --arm64",
+    "dist:mac:dir": "electron-builder --mac --dir",
+    "dist:mac:universal": "npm run build && electron-builder --mac --universal"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^45.6.1",
+    "electron-builder": "^25.1.8",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "wait-on": "^8.0.1"
+  },
+  "build": {
+    "appId": "com.fastdl.desktop",
+    "productName": "FastDL",
+    "directories": {
+      "output": "out"
+    },
+    "files": [
+      "package.json",
+      "electron/**/*",
+      "dist/**/*"
+    ],
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "executableName": "FastDL",
+      "artifactName": "FastDL-${version}-win-${arch}.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "artifactName": "FastDL-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "title": "FastDL ${version}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "icon": "build/icon.png",
+    "extraResources": [
+      {
+        "from": "bin",
+        "to": "bin",
+        "filter": [
+          "aria2c.exe",
+          "aria2c"
+        ]
+      }
+    ]
+  }
+}

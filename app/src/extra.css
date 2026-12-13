@@ -1,0 +1,135 @@
+/* 桌面端适配：窗口拖拽区、滚动条、细节修正 */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* 自定义标题栏可拖拽，按钮区域不可拖拽 */
+.titlebar {
+  -webkit-app-region: drag;
+}
+
+.titlebar button,
+.titlebar a,
+.win-controls {
+  -webkit-app-region: no-drag;
+}
+
+/* 侧边栏与主区域不能被拖拽 */
+.sidebar,
+main,
+.statusbar {
+  -webkit-app-region: no-drag;
+}
+
+.task-row__name a {
+  cursor: pointer;
+}
+
+.statusbar__link {
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.notice {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 滚动条：细、深色，贴合桌面工具感 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a3442;
+  border-radius: 6px;
+  border: 2px solid var(--color-surface);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4657;
+}
+
+/* 禁用文本选中，避免拖拽窗口时选中文字 */
+body {
+  user-select: none;
+}
+
+input,
+textarea,
+.log,
+.task-row__name a {
+  user-select: text;
+}
+
+/* 空状态按钮间距 */
+.empty .btn {
+  min-width: 120px;
+}
+
+/* ---------- 日志中心 ---------- */
+.link-err {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin-top: 2px;
+  color: var(--color-danger, #f87171);
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.link-err:hover { color: #fca5a5; }
+
+.nav-item__count--alert {
+  background: rgba(248, 113, 113, 0.16);
+  color: #fca5a5;
+  border-radius: 999px;
+  padding: 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log-entry.is-open {
+  border-left-color: var(--color-accent, #2dd4bf);
+  background: var(--color-surface-raised, rgba(255, 255, 255, 0.03));
+}
+.log-entry.is-open .log-entry__caret {
+  transform: rotate(90deg);
+  color: var(--color-accent, #2dd4bf);
+}
+.log-entry__caret { transition: transform 0.15s ease; }
+.log-entry__head { width: 100%; text-align: left; }
+
+.log-feed { overflow-y: auto; }
+.log-entry__detail .log-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.notice--inline { flex-direction: row; align-items: center; justify-content: space-between; }
+
+
+/* ---------- macOS ---------- */
+.titlebar--mac { padding-left: 82px; }
+.titlebar--mac .brand__mark { display: inline-flex; }
+
+/* BT 任务徽章 */
+.tag-bt {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--teal-300, #5eead4);
+  background: rgba(45, 212, 191, 0.12);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  vertical-align: middle;
+}
